@@ -1,7 +1,8 @@
 # SPDX-FileCopyrightText: 2026 Thomas Vincent <thomasvincent@gmail.com>
 # SPDX-License-Identifier: MIT
 
-name: "CodeQL"
+---
+name: CodeQL
 
 on:
   push:
@@ -17,38 +18,19 @@ on:
     - cron: "30 1 * * 1"
   workflow_dispatch:
 
-permissions:
-  contents: read
+permissions: {}
 
 concurrency:
   group: codeql-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
-  analyze:
-    name: Analyze (${{ matrix.language }})
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
+  codeql:
     permissions:
-      actions: read
-      contents: read
-      security-events: write
-    strategy:
-      fail-fast: false
-      matrix:
-        language: ["go", "javascript-typescript"]
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v4
-        with:
-          persist-credentials: false
-      - name: Initialize CodeQL
-        uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934 # v3
-        with:
-          languages: ${{ matrix.language }}
-      - name: Autobuild
-        uses: github/codeql-action/autobuild@915412ff23e8b7659517e607487dbeae018f2934 # v3
-      - name: Perform CodeQL Analysis
-        uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934 # v3
-        with:
-          category: "/language:${{ matrix.language }}"
+      actions: read  # CodeQL reads workflow run metadata
+      contents: read  # check out the code
+      security-events: write  # upload results to code scanning
+    uses: somethingwithproof/.github/.github/workflows/codeql.yml@9bda870c0fdbdbd1d42bb46ca1d8e76ffc43b6ce  # main
+    with:
+      languages: '["go", "javascript-typescript"]'
+      timeout-minutes: 20
