@@ -23,4 +23,5 @@ jobs:
       contents: write  # merge and delete Dependabot branches
       pull-requests: write  # read and merge pull requests
       checks: read  # confirm every check passed
-    uses: somethingwithproof/.github/.github/workflows/dependabot-auto-merge.yml@110dcf903fe4824a8844bc9c320ae3f99805f8f7  # v1.1.0
+      actions: write  # start CI for an untested default branch
+    uses: somethingwithproof/.github/.github/workflows/dependabot-auto-merge.yml@fcd18101a06ef985de4da8fd628675c26c36758b  # v2.0.0
