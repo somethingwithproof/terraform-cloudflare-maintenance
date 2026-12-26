@@ -6,7 +6,6 @@
 [![standard-readme compliant](https://img.shields.io/badge/readme%20style-standard-brightgreen.svg?style=flat-square)](https://github.com/RichardLitt/standard-readme)
 [![OpenTofu Version](https://img.shields.io/badge/OpenTofu-%3E%3D1.6.0-blue)](versions.tf)
 [![Cloudflare Provider](https://img.shields.io/badge/provider-cloudflare%20v5.19%2B-1e90ff)](versions.tf)
-[![Test Coverage](https://img.shields.io/badge/coverage-100%25-brightgreen)](tests/)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/somethingwithproof/terraform-cloudflare-maintenance/badge)](https://scorecard.dev/viewer/?uri=github.com/somethingwithproof/terraform-cloudflare-maintenance)
 
 **Languages:** **English** · [Deutsch](docs/i18n/de/README.md) · [Español](docs/i18n/es/README.md) · [Français](docs/i18n/fr/README.md) · [Português (BR)](docs/i18n/pt-BR/README.md) · [日本語](docs/i18n/ja/README.md) · [한국어](docs/i18n/ko/README.md) · [简体中文](docs/i18n/zh-CN/README.md) · [العربية](docs/i18n/ar/README.md) · [हिन्दी](docs/i18n/hi/README.md)
@@ -50,14 +49,13 @@ Enterprise-grade maintenance mode solution for Cloudflare infrastructure with Op
 
 ## Overview
 
-This Terraform module provides a robust, enterprise-ready maintenance mode solution for Cloudflare-hosted applications. It deploys a customizable maintenance page using Cloudflare Workers, with features like IP allowlisting, scheduled maintenance windows, and detailed analytics.
+This Terraform module provides a robust, enterprise-ready maintenance mode solution for Cloudflare-hosted applications. It deploys a customizable maintenance page using Cloudflare Workers, with features like IP allowlisting, and scheduled maintenance windows.
 
 ## Features
 
 - 🛡️ **Customizable Maintenance Page**: Fully customizable HTML/CSS with support for logos and branding
 - 🔒 **IP Allowlisting**: Allow IPv4/IPv6 addresses or CIDR ranges to bypass maintenance mode (e.g., for testing or monitoring). The Worker matches the `CF-Connecting-IP` header set by Cloudflare and never trusts `X-Forwarded-For`
 - ⏱️ **Scheduled Maintenance Windows**: Set an RFC3339 window; the Worker serves the page only inside it, with no apply needed when it starts or ends
-- 📊 **Analytics Integration**: Built-in logging and monitoring with Cloudflare Analytics Engine
 - 🌍 **Region Bypass**: Let clients from listed countries past the maintenance page
 - 🔄 **Zero-Downtime Toggle**: Enable/disable maintenance mode without redeployment
 - 🔍 **SEO Friendly**: Proper HTTP status codes and headers for search engines
@@ -68,7 +66,7 @@ This Terraform module provides a robust, enterprise-ready maintenance mode solut
 
 ### Compliance Features
 
-- **GDPR Compliance**: All access logs are anonymized through Cloudflare's privacy features
+- **No request logging**: The Worker writes no access logs or analytics
 - **Audit trail**: CD applies through GitHub Actions with state and run history in HCP Terraform
 - **Secret Management**: API tokens stored as sensitive variables
 
@@ -84,7 +82,7 @@ provider "cloudflare" {} # reads CLOUDFLARE_API_TOKEN
 
 ## Prerequisites
 
-- OpenTofu >= 1.6.0 (or Terraform >= 1.5.0)
+- OpenTofu >= 1.6.0 (or Terraform >= 1.6.0)
 - Cloudflare Provider >= 5.19, < 6.0
 - Cloudflare Account with Workers enabled
 - Valid Cloudflare API credentials
