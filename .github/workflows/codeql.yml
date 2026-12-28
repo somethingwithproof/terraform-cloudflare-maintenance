@@ -30,7 +30,7 @@ jobs:
       actions: read  # CodeQL reads workflow run metadata
       contents: read  # check out the code
       security-events: write  # upload results to code scanning
-    uses: somethingwithproof/.github/.github/workflows/codeql.yml@56a5e39b1f946ba81806bae8cfe7a25b3bef029f  # v1.0.0
+    uses: somethingwithproof/.github/.github/workflows/codeql.yml@110dcf903fe4824a8844bc9c320ae3f99805f8f7  # v1.1.0
     with:
       languages: '["go", "javascript-typescript"]'
       timeout-minutes: 20
